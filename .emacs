@@ -640,6 +640,12 @@ Negative ARG moves through previous windows instead of next windows."
   :config
   (setq flyspell-default-dictionary "en_US"))
 
+(use-package etags
+  :ensure nil
+  :demand t
+  :config
+  (etags-regen-mode 1))
+
 (use-package cc-mode
   :mode ("\\.c\\'" . c-mode)
   :hook (c-mode . (lambda ()
