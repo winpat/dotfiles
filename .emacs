@@ -5,7 +5,7 @@
 
 ;; Font type and size — use default-frame-alist so daemon-spawned frames
 ;; pick up the font (set-face-attribute doesn't survive daemon init).
-(add-to-list 'default-frame-alist '(font . "JetBrains Mono-13"))
+(add-to-list 'default-frame-alist '(font . "JetBrains Mono-14"))
 
 ;; Increase the default line width
 (setq-default fill-column 80)
@@ -326,10 +326,20 @@ Negative ARG moves through previous windows instead of next windows."
 
 (package-initialize)
 
-(use-package naysayer-theme
-  :ensure t
-  :config
-  (load-theme 'naysayer t))
+(add-to-list 'custom-theme-load-path
+             (expand-file-name "~/Downloads/"))
+
+;; (use-package naysayer-theme
+;;   :ensure t
+;;   :config
+;;   (load-theme 'naysayer t))
+
+;; (use-package monochrome-theme
+;;   :ensure t
+;;   :config
+;;   (load-theme 'monochrome t))
+
+(load-theme 'amaranth-dark t)
 
 (use-package helpful
   :ensure t
@@ -364,14 +374,14 @@ Negative ARG moves through previous windows instead of next windows."
   :hook ((prog-mode . display-line-numbers-mode)
 	 (git-timemachine-mode . display-line-numbers-mode)))
 
-(use-package rainbow-mode
-  :ensure t
-  :hook (prog-mode . rainbow-mode)
-  :diminish rainbow-mode)
+;; (use-package rainbow-mode
+;;   :ensure t
+;;   :hook (prog-mode . rainbow-mode)
+;;   :diminish rainbow-mode)
 
-(use-package rainbow-delimiters
-  :ensure t
-  :hook (prog-mode . rainbow-delimiters-mode))
+;; (use-package rainbow-delimiters
+;;   :ensure t
+;;   :hook (prog-mode . rainbow-delimiters-mode))
 
 (use-package paredit
   :ensure t
@@ -774,3 +784,17 @@ Pass any remaining arguments as ARGS."
 
 ;; Reset GC threshold to back to default
 (setq gc-cons-threshold 800000)
+
+(use-package geiser
+  :ensure t
+  :config
+  (setq geiser-guile-binary "/home/patrick/.nix-profile/bin/guile")
+  (use-package geiser-chicken :ensure t)
+  (use-package geiser-mit :ensure t)
+  (use-package geiser-guile :ensure t))
+
+(use-package gptel
+  :ensure t)
+
+(require 'cmuscheme)
+(setq scheme-program-name "guile")

@@ -6,6 +6,10 @@ swaybg -i ~/shared/media/images/Wallpaper/2650x1440/john-towner-JgOeRuGD_Y4-unsp
 # Notifications daemon
 dunst &
 
+# Turn off all displays after one minute without input, and turn them back on
+# as soon as input resumes.  This intentionally does not lock the session.
+swayidle -w timeout 60 'wlopm --off \*' resume 'wlopm --on \*' &
+
 # Auto-mount USB drives
 udiskie -a -n -t &
 

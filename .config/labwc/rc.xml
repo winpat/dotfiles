@@ -101,10 +101,10 @@
         </none>
       </action>
     </keybind>
-    <!-- Raise-or-launch firefox (matched by app_id). -->
+    <!-- Raise-or-launch chromium (matched by app_id). -->
     <keybind key="W-f">
       <action name="ForEach">
-        <query identifier="chromium" />
+        <query identifier="chromium-browser" />
         <then>
           <action name="Focus" />
           <action name="Raise" />

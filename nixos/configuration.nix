@@ -80,6 +80,8 @@
     ghostty
     rofi
     swaylock-effects  # swaylock + clock/date + gaussian blur (styled via ~/.config/swaylock/config)
+    swayidle          # idle timer used by Labwc to power displays down
+    wlopm             # wlroots output power management client
     swaybg
     wl-clipboard   # clipboard
     wtype          # synthetic keyboard input
