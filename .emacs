@@ -374,14 +374,14 @@ Negative ARG moves through previous windows instead of next windows."
   :hook ((prog-mode . display-line-numbers-mode)
 	 (git-timemachine-mode . display-line-numbers-mode)))
 
-;; (use-package rainbow-mode
-;;   :ensure t
-;;   :hook (prog-mode . rainbow-mode)
-;;   :diminish rainbow-mode)
+(use-package rainbow-mode
+  :ensure t
+  :hook (prog-mode . rainbow-mode)
+  :diminish rainbow-mode)
 
-;; (use-package rainbow-delimiters
-;;   :ensure t
-;;   :hook (prog-mode . rainbow-delimiters-mode))
+(use-package rainbow-delimiters
+  :ensure t
+  :hook (prog-mode . rainbow-delimiters-mode))
 
 (use-package paredit
   :ensure t
@@ -650,12 +650,6 @@ Negative ARG moves through previous windows instead of next windows."
   :config
   (setq flyspell-default-dictionary "en_US"))
 
-(use-package etags
-  :ensure nil
-  :demand t
-  :config
-  (etags-regen-mode 1))
-
 (use-package cc-mode
   :mode ("\\.c\\'" . c-mode)
   :hook (c-mode . (lambda ()
@@ -784,17 +778,3 @@ Pass any remaining arguments as ARGS."
 
 ;; Reset GC threshold to back to default
 (setq gc-cons-threshold 800000)
-
-(use-package geiser
-  :ensure t
-  :config
-  (setq geiser-guile-binary "/home/patrick/.nix-profile/bin/guile")
-  (use-package geiser-chicken :ensure t)
-  (use-package geiser-mit :ensure t)
-  (use-package geiser-guile :ensure t))
-
-(use-package gptel
-  :ensure t)
-
-(require 'cmuscheme)
-(setq scheme-program-name "guile")
