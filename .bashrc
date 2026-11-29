@@ -72,7 +72,7 @@ PS1="\[${RESET}\]\[${BOLD}\]\w\[${RESET}\] "
 o() {
   case "$1" in
     http://*|https://*)
-      firefox "$1" &
+      google-chrome "$1" &
       ;;
     *.pdf)
       zathura "$1" &
@@ -81,7 +81,7 @@ o() {
       mpv "$1" &
       ;;
     *.jpg|*.jpeg|*.png|*.tiff)
-      feh "$1" &
+      imv "$1" &
       ;;
     *)
       command /run/current-system/sw/bin/xdg-open "$@" &
