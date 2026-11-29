@@ -110,24 +110,19 @@ alias g='git'
 alias t='tmux attach-session -t main || tmux new-session -s main'
 alias p='PASSWORD_STORE_DIR=/home/patrick/vcs/passwords pass'
 alias po='PASSWORD_STORE_DIR=/home/patrick/vcs/passwords-old pass'
-alias dc="docker-compose"
-alias b="firefox"
+alias b="google-chrome"
 alias w="watch "
 alias zb="zig build"
 alias zt="zig test"
 alias zr="zig run"
 alias k="kubectl"
-alias ns="kubectl config view --minify --output 'jsonpath={..namespace}'; echo"
-alias ctx="kubectl config view --minify --output 'jsonpath={..context.cluster}'; echo"
 alias kctx="kubectx"
 alias kns="kubens"
-alias ae='deactivate &> /dev/null; source .venv/bin/activate'
-alias de='deactivate'
 
 # Configure completion for shell aliases
 if command -v complete_alias &>/dev/null; then
     source "$(command -v complete_alias)"
-    complete -F _complete_alias r k g dc t p po e
+    complete -F _complete_alias e j k g t w m h
 fi
 
 # Wire up fuzzy finder
