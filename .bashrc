@@ -5,6 +5,9 @@ if [[ $TERM = dumb ]]; then
     return
 fi
 
+# Truecolor in Emacs
+export COLORTERM=truecolor
+
 # Use emacs keybindings
 set -o emacs
 
