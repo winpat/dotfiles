@@ -101,14 +101,15 @@ alias cdv='cd ~/vcs'
 alias cds='cd ~/shared'
 alias h='history'
 alias grep='grep --color=auto'
-alias e='emacsclient -nw'
-alias r='just'
+alias e='emacs'
+alias j='just'
 alias m='make'
 alias da='direnv allow'
 alias er='systemctl --user restart emacs'
 alias g='git'
-alias t='tmux'
-alias p='pytest'
+alias t='tmux attach-session -t main || tmux new-session -s main'
+alias p='PASSWORD_STORE_DIR=/home/patrick/vcs/passwords pass'
+alias po='PASSWORD_STORE_DIR=/home/patrick/vcs/passwords-old pass'
 alias dc="docker-compose"
 alias b="firefox"
 alias w="watch "
@@ -126,7 +127,7 @@ alias de='deactivate'
 # Configure completion for shell aliases
 if command -v complete_alias &>/dev/null; then
     source "$(command -v complete_alias)"
-    complete -F _complete_alias r k g dc t
+    complete -F _complete_alias r k g dc t p po e
 fi
 
 # Wire up fuzzy finder
@@ -136,4 +137,4 @@ fi
 eval "$(direnv hook bash)"
 
 # Wire up zoxide
-eval "$(zoxide init --cmd j bash)"
+eval "$(zoxide init bash)"
