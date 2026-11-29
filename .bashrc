@@ -12,7 +12,7 @@ export COLORTERM=truecolor
 set -o emacs
 
 # Environment variables
-export EDITOR="emacsclient -nw"
+export EDITOR="vim"
 
 # Add custom scripts to $PATH
 export PATH="$HOME/bin:$PATH"
